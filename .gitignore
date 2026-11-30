@@ -43,6 +43,10 @@ next-env.d.ts
 # Agents Skills
 .agents/skills
 
-# Local blog drafts and research; published posts live in Zenblog.
+# Local authoring scratchpad and research; published posts live in content/blog/.
 /blogs/
 /research/
+
+# Velite generated data and processed assets (rebuilt by pnpm content / predev / prebuild)
+.velite
+/public/static/

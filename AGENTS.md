@@ -2,15 +2,15 @@
 
 ## Project overview
 
-This is Javier Rodriguez's personal portfolio, built with Next.js 16 and the App Router. The homepage presents his profile, skills, work history, and contact details. The `/blog` routes read published content from Zenblog.
+This is Javier Rodriguez's personal portfolio, built with Next.js 16 and the App Router. The homepage presents his profile, skills, work history, and contact details. The `/blog` routes read published MDX from the local Velite collection.
 
 ## Stack
 
 - Next.js 16 with React 19 and TypeScript
 - Tailwind CSS v4 through `@tailwindcss/postcss`
 - App Router and Server Components by default
-- Zenblog API for blog content
-- Vercel Analytics
+- Velite + local MDX for blog content
+- Vercel Analytics / GA4
 - pnpm is the canonical package manager (`pnpm-lock.yaml` is committed)
 
 ## Important paths
@@ -20,10 +20,13 @@ This is Javier Rodriguez's personal portfolio, built with Next.js 16 and the App
 - `app/globals.css`: design tokens and global utilities
 - `app/blog/`: blog index, article routes, and loading state
 - `components/`: portfolio sections and shared navigation
-- `components/zenblog-article.tsx`: sanitized Zenblog HTML rendering
-- `components/mermaid-content.tsx`: client-side Mermaid enhancement
-- `lib/zenblog.ts`: Zenblog fetching and content normalization
-- `public/`: static imagery and icons
+- `components/mdx-content.tsx`: MDX runtime and shared component map
+- `components/mdx-callout.tsx`: Callout used inside posts
+- `components/mermaid-diagram.tsx`: client-side Mermaid rendering
+- `content/blog/`: versioned MDX posts and assets
+- `lib/blog.ts`: typed access to the Velite collection
+- `velite.config.ts`: content schema and output
+- `public/`: static imagery and icons (Velite also writes `public/static/`)
 
 ## Working conventions
 
@@ -32,20 +35,22 @@ This is Javier Rodriguez's personal portfolio, built with Next.js 16 and the App
 - Keep the visual system centralized in `app/globals.css`. Use the existing warm neutral palette, one orange accent, Manrope, and IBM Plex Mono.
 - Maintain the current radius rule: medium rounded interactive controls and soft media containers. Do not introduce pill buttons or unrelated color accents.
 - Use semantic HTML, visible keyboard focus, descriptive alt text, and reduced-motion fallbacks.
-- Use `next/image` for local images. Zenblog-hosted images may use `img` because their remote host is CMS-controlled; keep the lint exception local and documented.
+- Use `next/image` for local and Velite-processed covers under `/static/`.
 - Do not add a dependency until confirming the capability is not already available in `package.json`.
-- Do not log credentials, environment values, or Zenblog payloads.
+- Do not log credentials or environment values.
 - Keep user-facing portfolio copy in Argentine Spanish (`es-AR`) unless a task explicitly requests another locale.
 - Avoid placeholder copy and invented employers, projects, outcomes, or metrics.
 
-## Blog and environment
+## Blog content
 
-The blog requires `ZENBLOG_BLOG_ID`. Zenblog supplies post title, slug, publication date, optional excerpt, optional cover, and HTML content. The blog index must retain a composed error or empty state when Zenblog is unavailable.
+Published posts live in `content/blog/<slug>/index.mdx`. Required frontmatter: `title`, `slug`, `date`, `excerpt`; optional `cover`, `draft`. Run `pnpm content` (also hooked as `predev` / `prebuild`) so `.velite` exists before typechecking the blog helpers. The blog index keeps an intentional empty state when no published posts exist. `/blogs/` is an ignored authoring scratchpad, not the runtime source.
 
 ## Commands
 
 ```bash
 pnpm install
+pnpm content
+pnpm content:watch
 pnpm dev
 pnpm lint
 pnpm build
