@@ -371,6 +371,16 @@
   text-underline-offset: 0.25em;
 }
 
+.article-content .mdx-callout[data-callout="tip"] {
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
+  background: color-mix(in oklab, var(--accent) 8%, var(--surface));
+}
+
+.article-content .mdx-callout[data-callout="warning"] {
+  border-color: color-mix(in oklab, oklch(0.52 0.18 25) 40%, var(--border));
+  background: color-mix(in oklab, oklch(0.52 0.18 25) 7%, var(--surface));
+}
+
 .article-content p > code,
 .article-content li > code,
 .article-content td > code,

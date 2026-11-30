@@ -6,7 +6,7 @@ Instructions for Claude Code when working in this repository.
 
 Personal portfolio for Javier Rodriguez. It presents his frontend-engineering profile,
 skills, professional experience and contact channels, and includes a blog whose published
-posts are sourced from Zenblog. Read `PRD.md`, `AGENTS.md`, and the documentation under
+posts are local MDX compiled with Velite. Read `PRD.md`, `AGENTS.md`, and the documentation under
 `docs/` before making changes.
 
 ## Stack
@@ -14,7 +14,7 @@ posts are sourced from Zenblog. Read `PRD.md`, `AGENTS.md`, and the documentatio
 - **Language:** strict TypeScript.
 - **Framework:** Next.js 16 with React 19 and the App Router.
 - **Styling:** Tailwind CSS v4, with the visual system centralized in `app/globals.css`.
-- **Content:** Zenblog API for the blog; Vercel Analytics.
+- **Content:** Velite + local MDX for the blog; Vercel Analytics.
 - **Testing:** no automated test runner is configured.
 - **Package manager:** pnpm.
 
@@ -28,9 +28,10 @@ keep client boundaries minimal.
 /app/blog             # Blog index, article route and loading state
 /components           # Portfolio sections, navigation and shared UI
 /components/ui        # Reusable shadcn-style UI primitives
-/lib                  # Zenblog client and shared utilities
+/lib                  # Blog helpers and shared utilities
+/content/blog         # Versioned MDX posts
 /public               # Static images and icons
-/blogs                # Local blog-related resources
+/blogs                # Local authoring scratchpad (gitignored)
 /research             # Product and design research material
 /docs
   /architecture       # Architecture and diagrams
@@ -66,7 +67,7 @@ pnpm lint
 
 ## Environment variables
 
-The blog uses `ZENBLOG_BLOG_ID` on the server. Never commit `.env.local`, expose secrets in client code, or log Zenblog payloads.
+The blog no longer requires a CMS API key. Never commit `.env.local` or expose secrets in client code.
 
 ## Security (MANDATORY)
 
@@ -151,13 +152,13 @@ inspect the homepage, blog index and mobile navigation at desktop and mobile wid
 
 ## Sensitive data
 
-Never log personal contact details, Zenblog content payloads or credentials in production.
+Never log personal contact details or credentials in production.
 
 ## Don't
 
 - Do not change public routes, navigation labels or homepage anchors unless requested.
 - Do not introduce pill buttons, unrelated colors or a second visual system.
-- Do not use remote Zenblog images with `next/image` without configuring their host.
+- Prefer local / Velite-processed covers under `/static/` with `next/image`.
 - Do not commit, push or open a PR unless explicitly asked.
 
 ## When in doubt

@@ -1,0 +1,31 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Manrope, Arial, sans-serif","background":"#faf7f2","primaryColor":"#fff8ed","primaryTextColor":"#292522","primaryBorderColor":"#d5672e","lineColor":"#786f67","secondaryColor":"#f2e7d8","tertiaryColor":"#faf7f2","clusterBkg":"#faf7f2","clusterBorder":"#c9b9a8"},"flowchart":{"curve":"basis","nodeSpacing":34,"rankSpacing":38}}}%%
+flowchart TB
+  W["Ways: contrato y validación"]
+
+  subgraph C["Lo que declara una Way"]
+    direction LR
+    F["Fases"]
+    G["Gates"]
+    D["Documentos"]
+    R["Requisitos"]
+  end
+
+  subgraph P["Piezas que compone"]
+    direction LR
+    S["Skills"]
+    ST["Steering y reglas"]
+    M["MCP y herramientas"]
+    H["Hooks"]
+  end
+
+  A["Agente en su formato nativo"]
+
+  W --> C
+  W --> P
+  C --> A
+  P --> A
+
+  classDef accent fill:#fff1df,stroke:#d5672e,stroke-width:2px,color:#292522;
+  classDef neutral fill:#f4eee6,stroke:#a99b8e,stroke-width:1.5px,color:#292522;
+  class W,A accent;
+  class F,G,D,R,S,ST,M,H neutral;

@@ -1,26 +1,23 @@
 # Frontend Engineer Portfolio
 
-A modern, mobile-first portfolio website built with Next.js 16, featuring a blog powered by Zenblog.
+Portfolio personal de Javier Rodriguez, construido con Next.js 16 y un blog MDX local
+compilado con Velite.
 
 ## Features
 
-- 🎨 Clean and modern design with smooth transitions
-- 📱 Mobile-first responsive layout
-- 📝 Blog powered by Zenblog
-- 💼 Work experience timeline
-- 🛠️ Skills showcase
-- 📧 Contact section with social links
-- 🎯 Accessibility focused
-- ⚡ Performance optimized
+- Diseño mobile-first con el sistema visual del portfolio
+- Blog en MDX versionado en `content/blog/` (componentes React + Mermaid)
+- Experiencia, skills y contacto
+- Accesibilidad y performance orientadas a Server Components
+- Analytics (Vercel + GA4)
 
 ## Tech Stack
 
 - **Framework:** Next.js 16 (App Router)
 - **Styling:** Tailwind CSS v4
-- **UI Components:** shadcn/ui
-- **Animations:** Framer Motion
-- **CMS:** Zenblog
-- **Code Highlighting:** React Syntax Highlighter
+- **UI:** shadcn-style primitives
+- **Content:** Velite + MDX
+- **Diagrams:** Mermaid
 - **Deployment:** Vercel
 
 ## Getting Started
@@ -28,72 +25,51 @@ A modern, mobile-first portfolio website built with Next.js 16, featuring a blog
 1. Clone the repository
 2. Install dependencies:
    ```bash
-   npm install
+   pnpm install
    ```
-
-3. Set up environment variables:
-   - Copy `.env.example` to `.env.local`
-   - Add `ZENBLOG_BLOG_ID=your-blog-id`
-
-4. Run the development server:
+3. Run the development server (Velite corre en `predev`):
    ```bash
-   npm run dev
+   pnpm dev
    ```
+4. Open [http://localhost:3000](http://localhost:3000)
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser
+Para iterar contenido MDX en paralelo:
 
-## Zenblog setup
+```bash
+pnpm content:watch
+```
 
-Create a blog in [Zenblog](https://www.zenblog.com/) and copy its blog ID from the dashboard settings into `.env.local` as `ZENBLOG_BLOG_ID`.
+## Blog content
 
-### Mermaid diagrams
+Published posts live in `content/blog/<slug>/index.mdx` with frontmatter:
 
-Posts can declare a renderer in the first line of a code block, for example `@render mermaid` or `@render table`. Mermaid diagrams become SVGs and Markdown tables become responsive HTML tables; invalid source remains readable code.
+```yaml
+title: "..."
+slug: "..."
+date: "YYYY-MM-DD"
+excerpt: "..."
+cover: "hero.png" # optional, relative to the post folder
+draft: false
+```
+
+Use `<Callout variant="tip|note|warning">` in MDX without importing it. Mermaid works via
+` ```mermaid ` fences or a first-line `@render mermaid` directive inside a code block.
+
+Authoring scratchpads under `/blogs/` remain gitignored; ship content by placing it in
+`content/blog/`.
 
 ## Project Structure
 
 ```
-├── app/
-│   ├── blog/
-│   │   ├── page.tsx          # Blog list page
-│   │   └── [slug]/
-│   │       └── page.tsx      # Blog post page
-│   ├── layout.tsx            # Root layout
-│   ├── page.tsx              # Home page
-│   └── globals.css           # Global styles
+├── app/blog/                 # Blog index and article routes
 ├── components/
-│   ├── hero.tsx              # Hero section
-│   ├── skills.tsx            # Skills cloud
-│   ├── experience.tsx        # Work experience timeline
-│   ├── contact.tsx           # Contact section
-│   ├── navigation.tsx        # Navigation bar
-│   └── zenblog-article.tsx   # Sanitized Zenblog HTML renderer
-└── lib/
-    └── zenblog.ts            # Zenblog API utilities
+│   ├── mdx-content.tsx       # MDX runtime + component map
+│   ├── mdx-callout.tsx       # Callout for posts
+│   └── mermaid-diagram.tsx   # Client Mermaid renderer
+├── content/blog/             # Versioned MDX posts + assets
+├── lib/blog.ts               # Typed access to the Velite collection
+└── velite.config.ts          # Content schema and output
 ```
-
-## Customization
-
-### Personal Information
-
-Edit the following files to customize your portfolio:
-
-- `components/hero.tsx` - Update your name and bio
-- `components/skills.tsx` - Add/remove your skills
-- `components/experience.tsx` - Update your work experience
-- `components/contact.tsx` - Update your contact information and social links
-
-### Styling
-
-The design system is configured in `app/globals.css`. You can customize:
-
-- Colors (CSS variables in `:root` and `.dark`)
-- Fonts (Tailwind theme configuration)
-- Border radius (`--radius`)
-
-## Supported article content
-
-Zenblog HTML is sanitized before rendering. Standard editorial HTML (headings, lists, links, quotes, images, tables and code) is supported, plus Mermaid code blocks.
 
 ## License
 

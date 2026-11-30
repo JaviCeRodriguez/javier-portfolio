@@ -5,8 +5,8 @@
 ```mermaid
 flowchart LR
   Visitor[Visitante] --> Portfolio[Portfolio Next.js]
-  Portfolio --> Zenblog[Zenblog API]
-  Portfolio --> Vercel[Vercel Analytics]
+  Portfolio --> Content[content/blog MDX]
+  Portfolio --> Analytics[Analytics]
 ```
 
 ## Components
@@ -18,11 +18,12 @@ flowchart TD
   Routes --> BlogIndex[Blog index]
   Routes --> BlogPost[Blog post]
   Home --> Sections[Portfolio components]
-  BlogIndex --> ZenblogClient[lib/zenblog.ts]
-  BlogPost --> ZenblogClient
-  BlogPost --> Renderer[ZenblogArticle]
-  Renderer --> Mermaid[MermaidContent]
-  ZenblogClient --> ZenblogAPI[Zenblog API]
+  BlogIndex --> BlogLib[lib/blog.ts]
+  BlogPost --> BlogLib
+  BlogLib --> Velite[".velite collection"]
+  BlogPost --> Renderer[MdxContent]
+  Renderer --> Mermaid[MermaidDiagram]
+  Renderer --> Callout[MdxCallout]
 ```
 
 ## Published blog reading sequence
@@ -31,16 +32,12 @@ flowchart TD
 sequenceDiagram
   participant Visitor
   participant Route as Blog route
-  participant Client as Zenblog client
-  participant API as Zenblog API
+  participant Blog as lib/blog
+  participant Velite as Velite collection
   Visitor->>Route: Request /blog or /blog/[slug]
-  Route->>Client: getBlogPosts() or getPostBySlug()
-  Client->>API: Request published post data
-  API-->>Client: Post metadata or HTML
-  Client-->>Route: Normalized content
-  Route-->>Visitor: Rendered page
-  opt Mermaid code block
-    Visitor->>Route: Hydrate article enhancement
-    Route-->>Visitor: Render Mermaid SVG
-  end
+  Route->>Blog: getBlogPosts() or getPostBySlug()
+  Blog->>Velite: Read compiled posts
+  Velite-->>Blog: Typed post data / MDX code
+  Blog-->>Route: Normalized content
+  Route-->>Visitor: HTML response
 ```

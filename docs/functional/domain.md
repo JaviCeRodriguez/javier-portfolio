@@ -6,14 +6,14 @@
 |---|---|---|
 | Portfolio | The public professional site, organized as home sections | `app/page.tsx`, `components/` |
 | Navigation item | Link to a home anchor or the blog route | `components/navigation.tsx` |
-| Blog post | A published Zenblog post normalized for the site | `lib/zenblog.ts` |
-| Article content | Sanitized Zenblog HTML enhanced with Mermaid diagrams | `components/zenblog-article.tsx`, `components/mermaid-content.tsx` |
+| Blog post | A published local MDX entry normalized for the site | `lib/blog.ts`, `content/blog/` |
+| Article content | Compiled MDX with shared React components and Mermaid | `components/mdx-content.tsx`, `components/mermaid-diagram.tsx` |
 
 ## Rules
 
-- Zenblog publishes the post list returned to the blog index.
-- A post URL uses the Zenblog `slug`.
-- A non-existent slug leads to the app's not-found experience.
+- Velite publishes the post list returned to the blog index (`draft: false` only).
+- A post URL uses the frontmatter `slug`.
+- A non-existent or draft slug leads to the app's not-found experience.
 - The portfolio language is Spanish as declared by the root HTML element.
 
-(sources: `lib/zenblog.ts`, `app/blog/[slug]/page.tsx`, `app/layout.tsx`)
+(sources: `lib/blog.ts`, `app/blog/[slug]/page.tsx`, `app/layout.tsx`)

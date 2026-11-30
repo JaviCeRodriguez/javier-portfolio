@@ -4,16 +4,19 @@
 
 | Task | Command | Evidence |
 |---|---|---|
-| Development server | `pnpm dev` | `package.json` |
-| Production build | `pnpm build` | `package.json` |
+| Compile content | `pnpm content` | `package.json` |
+| Watch content | `pnpm content:watch` | `package.json` |
+| Development server | `pnpm dev` (runs Velite via `predev`) | `package.json` |
+| Production build | `pnpm build` (runs Velite via `prebuild`) | `package.json` |
 | Run production server | `pnpm start` | `package.json` |
 | Lint | `pnpm lint` | `package.json` |
 
 ## Runtime topology
 
-The codebase is a single Next.js runtime. The environment must provide `ZENBLOG_BLOG_ID`
-for blog data to load. Page-level revalidation is set to 60 seconds for both blog routes.
-(sources: `lib/zenblog.ts`, `app/blog/page.tsx`, `app/blog/[slug]/page.tsx`)
+The codebase is a single Next.js runtime. Blog content is compiled at build time from
+`content/blog/`; no `ZENBLOG_BLOG_ID` is required for the blog. Generated Velite output
+lives in `.velite/` (gitignored) and processed assets under `public/static/`.
+(sources: `velite.config.ts`, `lib/blog.ts`, `app/blog/page.tsx`, `app/blog/[slug]/page.tsx`)
 
 ## Deployment evidence
 
