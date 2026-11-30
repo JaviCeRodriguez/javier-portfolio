@@ -3,7 +3,8 @@
 ## Resumen
 
 Sitio personal de Javier Rodriguez, Frontend Engineer. Comunica su perfil profesional,
-experiencia, habilidades y medios de contacto, y publica artículos técnicos desde Zenblog.
+experiencia, habilidades y medios de contacto, y publica artículos técnicos desde MDX
+local versionado en el repositorio.
 
 ## Usuarios y objetivos
 
@@ -14,13 +15,13 @@ experiencia, habilidades y medios de contacto, y publica artículos técnicos de
 ## Capacidades actuales
 
 - Página de inicio con navegación por anclas, presentación, habilidades, trayectoria y contacto.
-- Blog con índice, artículos por slug, estado de carga y estados compuestos ante datos ausentes o errores de Zenblog.
-- Metadatos base, fuentes optimizadas y analítica de Vercel.
+- Blog con índice, artículos por slug, estado de carga y empty state; contenido MDX local con componentes React (Callout) y Mermaid.
+- Metadatos base, fuentes optimizadas y analítica de Vercel / GA4.
 
 ## Restricciones
 
 - Next.js App Router y Server Components por defecto.
-- La información del blog se consulta con `ZENBLOG_BLOG_ID` únicamente en el servidor.
+- El blog se construye en build time con Velite desde `content/blog/`.
 - La identidad visual usa neutros cálidos, un acento naranja, Manrope e IBM Plex Mono.
 
 La documentación de referencia está en `docs/architecture/` y `docs/functional/`.

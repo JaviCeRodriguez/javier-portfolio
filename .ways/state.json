@@ -3,28 +3,43 @@
   "flow": "feature",
   "way": "incu/dev",
   "discipline": "development",
-  "branch": "feat/002-zenblog-mermaid-poc",
+  "branch": "feat/003-mdx-local-blog",
   "isolationType": "branch",
-  "phase": "review",
-  "lastPhase": "validation",
+  "phase": "validation",
+  "lastPhase": "implementation",
   "documents": {
-    "prd": "docs/prds/002-zenblog-mermaid-poc/PRD.md",
-    "plan": "docs/prds/002-zenblog-mermaid-poc/PLAN.md",
-    "testing": "docs/prds/002-zenblog-mermaid-poc/TESTING.md"
+    "prd": "docs/prds/003-mdx-local-blog/PRD.md",
+    "plan": "docs/prds/003-mdx-local-blog/PLAN.md",
+    "testing": "docs/prds/003-mdx-local-blog/TESTING.md"
   },
   "gates": {
     "prd": { "status": "passed" },
     "plan": { "status": "passed" },
-    "testing": { "status": "passed" },
-    "pr-develop": { "status": "pending", "url": "https://github.com/JaviCeRodriguez/javier-portfolio/pull/24" },
+    "testing": { "status": "in-review" },
+    "pr-develop": { "status": "pending" },
     "pr-main": { "status": "pending" }
   },
   "steps": [
-    { "id": "A1", "label": "Configurar y tipar el cliente Zenblog", "status": "done" },
-    { "id": "A2", "label": "Adaptar las rutas del blog", "status": "done" },
-    { "id": "B1", "label": "Renderizar HTML y Mermaid", "status": "done" },
-    { "id": "B2", "label": "Adaptar índice y estilos", "status": "done" },
-    { "id": "C1", "label": "Actualizar documentación", "status": "done" },
-    { "id": "C2", "label": "Validar la integración", "status": "done" }
+    { "id": "A1", "label": "Agregar Velite y scripts", "status": "done" },
+    { "id": "A2", "label": "Configurar colección posts y schema", "status": "done" },
+    { "id": "A3", "label": "Layout content/blog y gitignore", "status": "done" },
+    { "id": "A4", "label": "Crear lib/blog.ts", "status": "done" },
+    { "id": "B1", "label": "Implementar MDX content + mapa", "status": "done" },
+    { "id": "B2", "label": "Portar Mermaid a MDX", "status": "done" },
+    { "id": "B3", "label": "Componente Callout", "status": "done" },
+    { "id": "B4", "label": "TOC compatible con MDX", "status": "done" },
+    { "id": "B5", "label": "Covers con next/image", "status": "done" },
+    { "id": "C1", "label": "Reescribir app/blog/page.tsx", "status": "done" },
+    { "id": "C2", "label": "Reescribir app/blog/[slug]/page.tsx", "status": "done" },
+    { "id": "C3", "label": "Revisar loading.tsx", "status": "done" },
+    { "id": "C4", "label": "Eliminar Zenblog del runtime", "status": "done" },
+    { "id": "D1", "label": "Normalizar frontmatter de 7 posts", "status": "done" },
+    { "id": "D2", "label": "Migrar posts a content/blog", "status": "done" },
+    { "id": "D3", "label": "Ajustar assets e imágenes", "status": "done" },
+    { "id": "D4", "label": "Verificar índice y slugs", "status": "done" },
+    { "id": "E1", "label": "Actualizar documentación", "status": "done" },
+    { "id": "E2", "label": "pnpm lint y build", "status": "done" },
+    { "id": "E3", "label": "Checklist manual", "status": "todo" },
+    { "id": "E4", "label": "Escribir TESTING.md", "status": "done" }
   ]
 }

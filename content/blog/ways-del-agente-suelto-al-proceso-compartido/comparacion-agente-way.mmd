@@ -1,0 +1,10 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Manrope, Arial, sans-serif","background":"#faf7f2","primaryColor":"#fff8ed","primaryTextColor":"#292522","primaryBorderColor":"#d5672e","lineColor":"#786f67","secondaryColor":"#f2e7d8","tertiaryColor":"#faf7f2"},"flowchart":{"curve":"basis","nodeSpacing":54,"rankSpacing":42,"htmlLabels":true}}}%%
+flowchart LR
+  S["<b>Sin una capa de proceso</b><br/><br/>Prompt y contexto<br/>Interpretación del agente<br/>Decisiones implícitas<br/>Resultado variable"]
+  W["<b>Con una Way</b><br/><br/>Flujo versionado<br/>Entregables esperados<br/>Gates explícitos<br/>Siguiente fase habilitada"]
+  S -->|"Formalizar y validar"| W
+
+  classDef accent fill:#fff1df,stroke:#d5672e,stroke-width:2px,color:#292522;
+  classDef neutral fill:#f4eee6,stroke:#a99b8e,stroke-width:1.5px,color:#292522;
+  class S neutral;
+  class W accent;

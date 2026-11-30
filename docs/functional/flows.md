@@ -12,18 +12,17 @@
 ## Read the blog index
 
 1. A visitor opens `/blog`.
-2. The server queries Zenblog for published posts.
-3. The page renders a numbered list, an intentional empty state, or a composed error
-   state when the integration cannot be used.
+2. The server reads the local Velite collection of published posts.
+3. The page renders a numbered list or an intentional empty state.
 
-(sources: `app/blog/page.tsx`, `lib/zenblog.ts`)
+(sources: `app/blog/page.tsx`, `lib/blog.ts`)
 
 ## Read an article
 
 1. A visitor opens `/blog/[slug]`.
-2. The route fetches the Zenblog post by slug.
+2. The route resolves the local MDX post by slug.
 3. For a match, the route renders the header, optional cover, table of contents and
-   sanitized HTML; Mermaid code blocks are enhanced in the browser.
-4. For no match, the route invokes the not-found behavior.
+   compiled MDX; Mermaid blocks and Callouts use the shared component map.
+4. For no match (or a draft), the route invokes the not-found behavior.
 
-(sources: `app/blog/[slug]/page.tsx`, `lib/zenblog.ts`, `components/zenblog-article.tsx`)
+(sources: `app/blog/[slug]/page.tsx`, `lib/blog.ts`, `components/mdx-content.tsx`)

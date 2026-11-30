@@ -1,0 +1,15 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Manrope, Arial, sans-serif","background":"#faf7f2","primaryColor":"#fff8ed","primaryTextColor":"#292522","primaryBorderColor":"#d5672e","lineColor":"#786f67","actorBkg":"#f4eee6","actorBorder":"#a99b8e","actorTextColor":"#292522","signalColor":"#5e5751","signalTextColor":"#292522","noteBkgColor":"#fff1df","noteBorderColor":"#d5672e","noteTextColor":"#292522","activationBkgColor":"#fff1df","activationBorderColor":"#d5672e","labelBoxBkgColor":"#faf7f2","labelBoxBorderColor":"#a99b8e","labelTextColor":"#292522","loopTextColor":"#292522"}}}%%
+sequenceDiagram
+  participant P as Persona
+  participant A as Agente
+  participant E as Estado de la Way
+
+  A->>E: Produce el PRD
+  E-->>A: Gate pendiente
+  Note over A,E: La implementación todavía no está habilitada
+  A->>P: Solicita revisión
+  P-->>A: Puede pedir ajustes
+  A->>E: Actualiza el PRD
+  Note over P,E: El ciclo se repite hasta la aprobación
+  P->>E: Aprueba el gate
+  E-->>A: Habilita la fase de planificación
